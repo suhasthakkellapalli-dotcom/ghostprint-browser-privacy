@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>GhostPrint</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <b>GhostPrint</b><small>LOCAL WORKSPACE &nbsp; / &nbsp; GHOSTPRINT</small>
+    </header>
+    <h1>What can a page see?</h1>
+    <p>
+      Take a local snapshot, resize this window and compare. A matching digest
+      cannot prove identity.
+    </p>
+    <output id="status" role="alert"></output>
+    <div class="row">
+      <button id="scan">Take snapshot</button
+      ><button id="reset" class="light">Clear comparison</button>
+    </div>
+    <div id="summary" class="grid"></div>
+    <section>
+      <h2>Browser signals</h2>
+      <div id="signals">
+        Nothing sampled yet. No tracking cookies or uploads.
+      </div>
+    </section>
+  </main>
+  <script src="app.js" defer></script>
+</html>
