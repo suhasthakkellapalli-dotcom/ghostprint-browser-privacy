@@ -2,6 +2,10 @@
 
 Take a local snapshot, resize this window and compare. A matching digest cannot prove identity.
 
+## Try this feature
+
+Exclude display dimensions and pixel ratio before sampling. Changing the setting resets the baseline so both snapshots use the same fields. Try resizing with dimensions excluded.
+
 ## Quick demonstration
 
 Take a snapshot, resize the window, compare again and clear the baseline.
@@ -52,6 +56,6 @@ node test.cjs
 
 ## Limitations and next steps
 
-The app cannot estimate global uniqueness or recognize a person. I would add controls to exclude selected signals and compare results.
+The app cannot estimate global uniqueness or recognize a person. I would add per-signal controls beyond display dimensions.
 
-Recommended license is MIT. Review before adding a license. See [interview guide](INTERVIEW.md).
+See [interview guide](INTERVIEW.md).

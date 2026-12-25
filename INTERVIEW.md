@@ -9,7 +9,7 @@
 
 ## One-minute pitch
 
-I built GhostPrint to help users take a local snapshot, resize this window and compare. A matching digest cannot prove identity. JavaScript reads browser settings. Web Crypto hashes a fixed-order JSON snapshot. The first snapshot becomes the baseline. Every later scan compares nine values with that baseline and renders differences beside a shortened SHA-256 digest. Digests alone cannot explain changes. Comparing individual fields reveals exactly why the display changed. For a quick demo, here is what I would do. Take a snapshot, resize the window, compare again and clear the baseline. I used browser automation to check the main workflow and a narrow screen. The app cannot estimate global uniqueness or recognize a person. I would add controls to exclude selected signals and compare results.
+I built GhostPrint to help users take a local snapshot, resize this window and compare. A matching digest cannot prove identity. JavaScript reads browser settings. Web Crypto hashes a fixed-order JSON snapshot. The first snapshot becomes the baseline. Every later scan compares nine values with that baseline and renders differences beside a shortened SHA-256 digest. Digests alone cannot explain changes. Comparing individual fields reveals exactly why the display changed. For a quick demo, here is what I would do. Take a snapshot, resize the window, compare again and clear the baseline. I used browser automation to check the main workflow and a narrow screen. The app cannot estimate global uniqueness or recognize a person. I would add per-signal controls beyond display dimensions.
 
 ## Interview practice
 
@@ -71,4 +71,9 @@ The app cannot estimate global uniqueness or recognize a person.
 
 ### 15. What would you build next?
 
-I would add controls to exclude selected signals and compare results.
+I would add per-signal controls beyond display dimensions.
+
+
+## Release walkthrough
+
+Exclude display dimensions and pixel ratio before sampling. Changing the setting resets the baseline so both snapshots use the same fields. Try resizing with dimensions excluded.

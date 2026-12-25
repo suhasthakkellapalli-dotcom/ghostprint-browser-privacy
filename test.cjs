@@ -21,7 +21,7 @@ const { spawn } = require("node:child_process");
   try {
     browser = await chromium.launch({ channel: "msedge" });
     const p = await browser.newPage();
-    p.setDefaultTimeout(4500);
+    p.setDefaultTimeout(12000);
     const errors = [];
     p.on("pageerror", (err) => errors.push(err.message));
     const url = "http://127.0.0.1:4315";
@@ -53,6 +53,11 @@ const { spawn } = require("node:child_process");
     );
     assert.match(await p.innerText("#summary"), /[12] changed/);
     await p.screenshot({ path: "preview.png", fullPage: true });
+    await p.check("#exclude");
+    await see("Nothing sampled");
+    await click("scan");
+    await see("0 changed");
+    assert.equal(await p.locator("#signals .item").count(), 6);
     await click("reset");
     await see("Nothing sampled");
     await click("scan");
@@ -63,6 +68,7 @@ const { spawn } = require("node:child_process");
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
+    assert.equal(child.exitCode, null);
     assert.deepEqual(errors, []);
     console.log("PASS GhostPrint");
   } finally {

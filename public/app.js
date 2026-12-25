@@ -48,6 +48,11 @@ function sample() {
 }
 bind("scan", async () => {
   const current = sample();
+  if ($("exclude").checked) {
+    delete current.Viewport;
+    delete current.Screen;
+    delete current["Pixel ratio"];
+  }
   const hash = await crypto.subtle.digest(
     "SHA-256",
     new TextEncoder().encode(JSON.stringify(current)),
@@ -78,6 +83,7 @@ bind("scan", async () => {
   }
   $("scan").textContent = "Compare again";
 });
+$("exclude").onchange = () => $("reset").click();
 bind("reset", () => {
   baseline = null;
   $("summary").replaceChildren();

@@ -1,6 +1,11 @@
 :root {
   --accent: #006e80;
 }
+#exclude {
+  display: inline;
+  width: auto;
+  margin: 0 6px 18px 0;
+}
 * {
   box-sizing: border-box;
 }
